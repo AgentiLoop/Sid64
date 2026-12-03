@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 import C64Core
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
-    /// Checks GitHub releases (tags vX.Y.Z, asset C64.app.zip) and installs Developer ID–signed updates.
+    /// Checks GitHub releases (tags vX.Y.Z, asset Sid64.app.zip) and installs Developer ID–signed updates.
     var updater: AutoUpdater!
     var window: NSWindow!
     var view: EmulatorView!
@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var disk9: D81Image?
     /// The D64/G64 in drive 9 when it is a 1541 (written back to `disk9URL` when changed).
     var disk9GCR: GCRDisk?
-    var baseTitle = "C64"
+    var baseTitle = "Sid64 — C64"
     var showFPS = UserDefaults.standard.bool(forKey: "ShowFPS")
     var fpsText = ""
     /// FPS / refresh-rate readout in the right corner of the title bar.
@@ -76,10 +76,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
         updater = AutoUpdater(configuration: AutoUpdateConfiguration(
-            appName: "C64",
-            repository: "AgentiLoop/c64",
+            appName: "Sid64",
+            repository: "AgentiLoop/Sid64",
             tagPrefix: "v",
-            isUpdateAsset: { $0 == "C64.app.zip" },
+            isUpdateAsset: { $0 == "Sid64.app.zip" },
             teamID: "469UCUB275"
         ))
         updater.start()
@@ -684,7 +684,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func updateModelItems(c128: Bool) {
         for item in modelItems { item.state = (item.representedObject as? String == "c128") == c128 ? .on : .off }
-        baseTitle = c128 ? "C128" : "C64"
+        baseTitle = c128 ? "Sid64 — C128" : "Sid64 — C64"
         window?.title = baseTitle
     }
 
@@ -934,7 +934,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mfmDisk = nil
         diskURL = nil
         runner.perform { _ = $0.drive8?.eject() }
-        baseTitle = runner.c64.isC128 ? "C128" : "C64"
+        baseTitle = runner.c64.isC128 ? "Sid64 — C128" : "Sid64 — C64"
         window.title = baseTitle
     }
 
@@ -1027,7 +1027,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func saveScreenshot(_ sender: Any?) {
         let stamp = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
         let desktop = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask)[0]
-        let url = desktop.appendingPathComponent("C64 \(stamp).png")
+        let url = desktop.appendingPathComponent("Sid64 \(stamp).png")
         runner.withFrame { pixels, w, h, _ in
             let data = pixels.withUnsafeBufferPointer { Data(buffer: $0) } as CFData
             guard let provider = CGDataProvider(data: data),
@@ -1171,12 +1171,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             i.keyEquivalentModifierMask = mods
             return i
         }
-        add("C64", [
-            mi("About C64", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+        add("Sid64", [
+            mi("About Sid64", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
             mi("Check for Updates…", #selector(checkForUpdates(_:))),
             .separator(),
-            mi("Hide C64", #selector(NSApplication.hide(_:)), "h"),
-            mi("Quit C64", #selector(NSApplication.terminate(_:)), "q"),
+            mi("Hide Sid64", #selector(NSApplication.hide(_:)), "h"),
+            mi("Quit Sid64", #selector(NSApplication.terminate(_:)), "q"),
         ])
         add("File", [
             mi("Open / Autostart…", #selector(openDocument(_:)), "o"),
