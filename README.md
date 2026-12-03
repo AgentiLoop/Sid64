@@ -1,14 +1,31 @@
-# C64 is a Commodore 64/128 emulator for macOS
+# Sid64 — Commodore 64/128 emulator for macOS
+
+<img src="Resources/AppIcon.png" width="160" alt="Sid64: white SID lettering with a black halo over rainbow bands" />
 
 ## Created by Todd Bruss
 
-Native Swift/AppKit emulator of a Commodore 64 (NTSC or PAL) and Commodore 128 (with the Z80 and
-CP/M 3.0), with true emulation of the 1541, 1571 and 1581 disk drives and the Datasette. The only dependency is [AutoUpdateKit](https://github.com/AgentiLoop/AutoUpdateKit),
-which keeps the app up to date from GitHub releases.
+**Sid64 is the new name of C64.** Native Swift/AppKit emulation of the Commodore 64 (NTSC or PAL)
+and Commodore 128, including the Z80 and CP/M 3.0, the 1541, 1571 and 1581 disk drives, and Datasette.
+The only dependency is [AutoUpdateKit](https://github.com/AgentiLoop/AutoUpdateKit), which keeps the
+app up to date from GitHub releases.
 
 | Website | Download | Built with |
 |:---:|:---:|:---:|
-| [c64.xcf.ai](https://c64.xcf.ai) | [Latest release](https://github.com/AgentiLoop/c64/releases/latest) | [AgentiLoop Agent!](https://agentiloop.ai) |
+| [sid64.xcf.ai](https://sid64.xcf.ai) | [Latest release](https://github.com/AgentiLoop/Sid64/releases/latest) | [AgentiLoop Agent!](https://agentiloop.ai) |
+
+## Capabilities at a glance
+
+* **Two computers:** C64 BASIC V2 and C128 BASIC 7.0, 128 KB RAM, 40-column VIC-II and 80-column VDC displays, plus Z80 CP/M support.
+* **Picture and sound:** NTSC, PAL and automatic video-standard selection; VIC-II sprites and raster effects; three-voice SID synthesis, envelopes and filtering.
+* **Disks, tapes and cartridges:** D64, G64, D71, D81, raw MFM CP/M images, PRG/P00, T64/TAP and supported CRT cartridges. Disk changes and tape recordings are written back.
+* **Real drive emulation:** 1541/1571/1581 DOS ROMs run on emulated drive CPUs. A second 1541 on device 9 supports two-disk software; separate title-bar lights show each drive's activity.
+* **Faster loading:** C64 KERNAL Instant Load, manual warp, optional warp while disk motors run, and automatic tape warp.
+* **Mac controls:** keyboard and controller joysticks, cursor-key joystick mode, fire-as-jump, paste as typing, and a 1351 mouse with click-to-capture and Command-to-release.
+* **C128 function ROMs:** open a compatible 32 KB `.bin`/`.rom` with a CBM signature, including a user-supplied GEOS function ROM.
+* **BBS terminal:** Hayes-style telnet modem, user port/SwiftLink/Turbo232 interfaces, PETSCII and ASCII/ANSI modes, and XMODEM upload/download.
+* **Display tools:** border cropping, full screen, pause, FPS/refresh-rate display, and native-resolution PNG screenshots.
+
+Commodore ROMs and third-party software are not included. See the detailed status and ROM requirements below.
 
 **Sister project: [MacMiga](https://macmiga.xcf.ai)** — an Amiga 500 emulator
 for macOS, written in Swift. [Source and releases](https://github.com/AgentiLoop/MacMiga).
@@ -34,13 +51,23 @@ for macOS, written in Swift. [Source and releases](https://github.com/AgentiLoop
 
 ## Quick start
 
-1. Download `C64.app.zip` from the [releases page](https://github.com/AgentiLoop/c64/releases/latest),
+1. Download `Sid64.app.zip` from the [releases page](https://github.com/AgentiLoop/Sid64/releases/latest),
    unzip it and open it, or build it yourself (see [Build & run](#build--run)). The release is a
    Universal app (Apple silicon and Intel), signed with Developer ID and notarized by Apple.
 2. Supply the Commodore ROMs (see [ROMs](#roms)).
 3. **Drag and drop a `.d64` disk image onto the C64 screen** to insert it in drive 8 and autostart it
    (`LOAD"*",8,1` + `RUN`). `.g64`, `.d71`, `.d81`, `.prg`, `.p00`, `.t64`, `.tap` and `.crt` files work
    the same way, or use the Drive and Tape menus.
+
+
+
+### Upgrading from C64
+
+Sid64 keeps the existing bundle identifier, preference keys and `~/Library/Application Support/C64Emu/ROMs`
+folder so your settings and ROMs remain available. The folder's legacy name is intentional. New downloads
+are named `Sid64.app.zip`; the release also provides a `C64.app.zip` compatibility asset for the old updater.
+If updating in place leaves the application named `C64.app` in Finder, quit it and rename it to `Sid64.app`,
+or install the new Sid64 download. Both contain the same Sid64 application.
 
 Requires macOS 14 or later.
 
@@ -174,8 +201,8 @@ Preferred file names (files are matched by name prefix and must be exactly this 
 ## Build & run
 
 ```sh
-./scripts/make-app.sh      # builds build/C64.app
-open build/C64.app
+./scripts/make-app.sh      # builds build/Sid64.app
+open build/Sid64.app
 swift test -c release -Xswiftc -enable-testing   # unit + boot tests
 C64_SLOW_TESTS=1 swift test -c release -Xswiftc -enable-testing --filter testFormat   # 1581 full format (~45 s)
 ```
@@ -209,9 +236,9 @@ C64_SLOW_TESTS=1 swift test -c release -Xswiftc -enable-testing --filter testFor
 
 ## License
 
-The C64 emulator source in this repository is MIT licensed, see [LICENSE](LICENSE). This license does not cover AgentiLoop Agent!, the tool it was made with. Commodore ROMs and game software are not included and remain the
+The Sid64 emulator source in this repository is MIT licensed, see [LICENSE](LICENSE). This license does not cover AgentiLoop Agent!, the tool it was made with. Commodore ROMs and game software are not included and remain the
 property of their owners.
 
 ## Website
 
-`site/` is the source of https://c64.xcf.ai (static Cloudflare Worker assets): `cd site && npx wrangler deploy`.
+`site/` is the source of https://sid64.xcf.ai (static Cloudflare Worker assets): `cd site && npx wrangler deploy`.
