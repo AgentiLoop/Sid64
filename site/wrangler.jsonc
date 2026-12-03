@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "c64-xcf-ai",
+  "name": "sid64-xcf-ai",
   "compatibility_date": "2025-09-01",
-  "routes": [{ "pattern": "c64.xcf.ai", "custom_domain": true }],
+  "routes": [{ "pattern": "sid64.xcf.ai", "custom_domain": true }],
   "assets": { "directory": "./public" }
 }
