@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "C64Emu",
+    name: "Sid64",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "C64Core", targets: ["C64Core"]),
-        .executable(name: "C64Emu", targets: ["C64App"]),
+        .executable(name: "Sid64", targets: ["C64App"]),
     ],
     dependencies: [
         .package(url: "https://github.com/AgentiLoop/AutoUpdateKit.git", from: "1.0.2"),
